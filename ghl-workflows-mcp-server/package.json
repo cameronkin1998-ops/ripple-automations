@@ -1,0 +1,29 @@
+{
+  "name": "ghl-workflows-mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server for authoring, deploying, cloning, and managing GoHighLevel workflows via GHL's internal application API.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "ghl-workflows-mcp-server": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsc -p tsconfig.json --watch",
+    "inspector": "npx @modelcontextprotocol/inspector node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "keytar": "^7.9.0",
+    "undici": "^6.19.8",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "typescript": "^5.5.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
