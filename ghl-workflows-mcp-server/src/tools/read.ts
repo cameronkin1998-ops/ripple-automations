@@ -4,8 +4,7 @@ import { DEFAULT_LIST_LIMIT } from "../constants.js";
 import { formatValidationError, validateWorkflowDSL } from "../dsl/validate.js";
 import type { TokenStrategy } from "../services/auth.js";
 import type { LocationResolver } from "../services/locations.js";
-import { AmbiguousLocationError, LocationNotFoundError } from "../types.js";
-import { errorResult, paginate, renderResult, type McpToolResult } from "./format.js";
+import { paginate, renderResult, type McpToolResult } from "./format.js";
 
 const responseFormatField = z
   .enum(["markdown", "json"])
@@ -130,15 +129,4 @@ export function registerReadTools(server: McpServer, deps: ReadToolsDeps): void 
       });
     },
   );
-}
-
-/** Renders resolver-specific errors (ambiguous/not-found location) as actionable tool errors. */
-export function toToolError(err: unknown): McpToolResult {
-  if (err instanceof AmbiguousLocationError || err instanceof LocationNotFoundError) {
-    return errorResult(err.message);
-  }
-  if (err instanceof Error) {
-    return errorResult(err.message);
-  }
-  return errorResult(String(err));
 }
